@@ -27,7 +27,7 @@
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BarOrPub","name":"Temper Tantrums","telephone":"+44 20 3879 0630","alternateName":"Temper Tantrums Café & Wine Bar",
-"description":"Café by day, wine & cocktail bar by night. Italian at heart with Asian accents.",
+"description":"Café by day, wine & cocktail bar by night. Italian at heart with Asian accents. Live jazz band on Wednesday nights, DJ on Thursday nights and bottomless brunch on Saturdays.",
 "url":"https://tempertantrums.co.uk","image":"https://tempertantrums.co.uk/img/venue-bar.jpg",
 "hasMenu":"https://tempertantrums.co.uk/menu/","servesCuisine":["Italian","Asian fusion"],
 "address":{"@type":"PostalAddress","streetAddress":"94 Wimpole Street","addressLocality":"London","postalCode":"W1G 0EH","addressCountry":"GB"},
@@ -117,6 +117,29 @@
         <img src="img/live-bartender.jpg" alt="A cocktail being poured at the bar" loading="lazy">
         <span class="tag-time">From 5pm</span>
         <div class="dn-body"><p class="eyebrow" style="color:var(--gold-lt)">By night</p><h2>Wine &amp; cocktails</h2><p>Serious wines, exceptional cocktails and playful plates as the lights go down.</p><span class="link-arrow">The drinks list</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="sec paper" id="whats-on">
+  <div class="wrap">
+    <div class="sec-head center" data-reveal>
+      <p class="eyebrow">Every week at Tantrums</p>
+      <h2>What&rsquo;s <em>on</em></h2>
+    </div>
+    <div class="wo-grid">
+      <a class="wo-card" href="https://www.opentable.com/r/temper-tantrums-london" target="_blank" rel="noopener" data-reveal>
+        <img src="img/mic-green.jpg" alt="A vintage microphone" loading="lazy">
+        <div class="wo-body"><span class="wo-day">Wednesdays</span><h3>Live jazz</h3><p>A live jazz band in the bar every Wednesday night. Cocktails, candlelight and a soundtrack worth staying for.</p><span class="link-arrow">Book a table</span></div>
+      </a>
+      <a class="wo-card d1" href="https://www.opentable.com/r/temper-tantrums-london" target="_blank" rel="noopener" data-reveal>
+        <img src="img/lipstick-green.jpg" alt="A lipstick and a gold lighter, ready for a night out" loading="lazy">
+        <div class="wo-body"><span class="wo-day">Thursdays</span><h3>DJ on the decks</h3><p>A DJ every Thursday night. Come for dinner, stay for the music and let the evening run late.</p><span class="link-arrow">Book a table</span></div>
+      </a>
+      <a class="wo-card d2" href="brunch/" data-reveal>
+        <img src="img/spritz-pink.jpg" alt="An Aperol Spritz" loading="lazy">
+        <div class="wo-body"><span class="wo-day">Saturdays</span><h3>Bottomless brunch</h3><p>From 12pm. Three courses and 90 minutes of bottomless spritz, prosecco and margaritas for &pound;40.</p><span class="link-arrow">See the brunch</span></div>
       </a>
     </div>
   </div>
@@ -220,6 +243,7 @@
         <h3>Hours</h3>
         <dl class="f-hours"><dt>Mon&ndash;Fri</dt><dd>12pm &ndash; 11pm</dd><dt>Sat</dt><dd>12pm &ndash; midnight</dd><dt>Sun</dt><dd>Closed</dd></dl>
         <p style="margin-top:.6rem"><a href="brunch/">Bottomless brunch, Saturdays 12pm</a></p>
+        <p><a href="./#whats-on">Live jazz Weds &middot; DJ Thurs</a></p>
       </div>
       <div class="f-col f-signup">
         <h3>Stay in the loop</h3>
@@ -268,7 +292,8 @@
         {k:'evening', label:'Dinner 5pm'}
       ].map(function(x){ return (x.k === mood && open) ? '<span style="color:#fff">' + x.label + ' &mdash; now</span>' : x.label; }).join(' &middot; ');
       var tail = open ? 'open until ' + closes : (h < openH ? 'doors open 12pm' : (day === 6 ? 'see you Monday from 12pm' : 'see you tomorrow from 12pm'));
-      status.innerHTML = day === 0 ? 'Closed on Sundays &middot; back Monday from 12pm' : parts + ' &middot; ' + tail;
+      var tonight = day === 3 ? ' &middot; <a href="#whats-on">live jazz tonight</a>' : day === 4 ? ' &middot; <a href="#whats-on">DJ tonight</a>' : '';
+      status.innerHTML = day === 0 ? 'Closed on Sundays &middot; back Monday from 12pm' : parts + ' &middot; ' + tail + ((open || h < openH) ? tonight : '');
     }
     var p = document.getElementById('cta-primary'), s = document.getElementById('cta-secondary');
     if (p && s && mood !== 'evening') {
@@ -278,7 +303,7 @@
     var words = {
       morning: day === 6 ? ['Bottomless Brunch','Aperol Spritz','Prosecco','Margaritas','Pinsa Romana','A Taste for Mischief'] : ['Cicchetti','Pinsa Romana','Crostini','Long Lunches','Pasta','A Taste for Mischief'],
       afternoon: day === 6 ? ['Bottomless Brunch','Aperol Spritz','Prosecco','Margaritas','Pinsa Romana','A Taste for Mischief'] : ['Cicchetti','Pinsa Romana','Crostini','Long Lunches','Pasta','A Taste for Mischief'],
-      evening: ['Cocktails','Serious Wine','Playful Plates','Private Hire','Takeovers','A Taste for Mischief']
+      evening: (day === 3 && open) ? ['Live Jazz Tonight','Cocktails','Serious Wine','Playful Plates','Private Hire','A Taste for Mischief'] : (day === 4 && open) ? ['DJ Tonight','Cocktails','Serious Wine','Playful Plates','Private Hire','A Taste for Mischief'] : ['Cocktails','Serious Wine','Playful Plates','Private Hire','Takeovers','A Taste for Mischief']
     }[mood];
     var t = document.getElementById('tick-track');
     if (t) { var half = words.map(function(w){ return '<span>' + w + '</span><b>&amp;</b>'; }).join(''); t.innerHTML = half + half; }
