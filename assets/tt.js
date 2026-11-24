@@ -34,11 +34,12 @@
       });
     }
     function apply(a, m){
+      var first = !get();
       gt('consent', 'update', { analytics_storage: a ? 'granted' : 'denied', ad_storage: m ? 'granted' : 'denied', ad_user_data: m ? 'granted' : 'denied', ad_personalization: m ? 'granted' : 'denied' });
       try { localStorage.setItem(KEY, JSON.stringify({ v: 1, t: Date.now(), a: a, m: m })); } catch (e) {}
       if (!a) clear(/^(_ga|_gid|_gat)/);
       if (!m) clear(/^(_fbp|_fbc)/);
-      track('consent_update', { consent_analytics: a, consent_marketing: m });
+      track('consent_update', { consent_analytics: a, consent_marketing: m, consent_first: first });
       if (m) track('marketing_consent'); else if (window.fbq) window.fbq('consent', 'revoke');
       box.hidden = true;
     }
