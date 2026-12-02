@@ -38,6 +38,11 @@
  "openingHoursSpecification":[
  {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"12:00","closes":"23:00"},
  {"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"12:00","closes":"00:00"}],
+ "specialOpeningHoursSpecification":[
+ {"@type":"OpeningHoursSpecification","validFrom":"2026-12-24","validThrough":"2026-12-24","opens":"12:00","closes":"17:00"},
+ {"@type":"OpeningHoursSpecification","validFrom":"2026-12-25","validThrough":"2026-12-30","opens":"00:00","closes":"00:00"},
+ {"@type":"OpeningHoursSpecification","validFrom":"2026-12-31","validThrough":"2026-12-31","opens":"12:00","closes":"01:00"},
+ {"@type":"OpeningHoursSpecification","validFrom":"2027-01-01","validThrough":"2027-01-01","opens":"00:00","closes":"00:00"}],
 "priceRange":"££","currenciesAccepted":"GBP",
 "acceptsReservations":"https://www.opentable.com/r/temper-tantrums-london",
 "menu":"https://tempertantrums.co.uk/menu/",
@@ -247,6 +252,7 @@
         <dl class="f-hours"><dt>Mon&ndash;Fri</dt><dd>12pm &ndash; 11pm</dd><dt>Sat</dt><dd>12pm &ndash; midnight</dd><dt>Sun</dt><dd>Closed</dd></dl>
         <p style="margin-top:.6rem"><a href="brunch/">Bottomless brunch, Saturdays 12pm</a></p>
         <p><a href="./#whats-on">Live jazz Weds &middot; DJ Thurs</a></p>
+        <p data-festive><a href="find-us/#festive">Festive opening hours</a></p>
       </div>
       <div class="f-col f-signup">
         <h3>Stay in the loop</h3>
@@ -311,6 +317,15 @@
       var tail = open ? 'open until ' + closes : (h < openH ? 'doors open 12pm' : (day === 6 ? 'see you Monday from 12pm' : 'see you tomorrow from 12pm'));
       var tonight = day === 3 ? ' &middot; <a href="#whats-on">live jazz tonight</a>' : day === 4 ? ' &middot; <a href="#whats-on">DJ tonight</a>' : '';
       status.innerHTML = day === 0 ? 'Closed on Sundays &middot; back Monday from 12pm' : parts + ' &middot; ' + tail + ((open || h < openH) ? tonight : '');
+      // Festive hours 2026/27: 24 Dec closes 5pm, 25-30 Dec closed, 31 Dec open until 1am, 1 Jan closed
+      var y = now.getFullYear(), mo = now.getMonth(), d = now.getDate(), fx = ' &middot; <a href="find-us/#festive">festive hours</a>';
+      if (y === 2026 && mo === 11) {
+        if (d >= 14 && d <= 23 && day !== 0) status.innerHTML += fx;
+        if (d === 24) status.innerHTML = h < 12 ? 'Christmas Eve &middot; open 12pm to 5pm' + fx : h < 17 ? 'Christmas Eve &middot; open until 5pm today' + fx : 'Closed for Christmas &middot; back on New Year&rsquo;s Eve' + fx;
+        if (d >= 25 && d <= 30) status.innerHTML = 'Closed for Christmas &middot; back on New Year&rsquo;s Eve' + fx;
+        if (d === 31) status.innerHTML = h < 12 ? 'New Year&rsquo;s Eve &middot; open 12pm until 1am' + fx : 'New Year&rsquo;s Eve &middot; open until 1am' + fx;
+      }
+      if (y === 2027 && mo === 0 && d === 1) status.innerHTML = h < 1 ? 'Happy New Year &middot; open until 1am' : 'Closed New Year&rsquo;s Day &middot; back tomorrow from 12pm';
     }
     var p = document.getElementById('cta-primary'), s = document.getElementById('cta-secondary');
     if (p && s && mood !== 'evening') {

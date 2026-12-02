@@ -476,3 +476,7 @@ a[href^="tel:"]{white-space:nowrap}
 .cc-row input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--pink)}
 .cc-pref .cc-b{margin-top:16px}
 @media(max-width:700px){.cc{left:0;right:0;bottom:0;width:auto;padding:22px 20px calc(20px + env(safe-area-inset-bottom))}.cc-btn{padding:14px 10px}}
+
+/* festive hours */
+.info-block.festive{background:var(--white);padding:1.6rem 1.8rem;border-left:3px solid var(--pink);box-shadow:0 14px 30px rgba(20,28,22,.06);scroll-margin-top:90px}
+.info-block.festive h3{color:var(--pink)}
