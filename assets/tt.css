@@ -480,3 +480,19 @@ a[href^="tel:"]{white-space:nowrap}
 /* festive hours */
 .info-block.festive{background:var(--white);padding:1.6rem 1.8rem;border-left:3px solid var(--pink);box-shadow:0 14px 30px rgba(20,28,22,.06);scroll-margin-top:90px}
 .info-block.festive h3{color:var(--pink)}
+/* ---------- Journal ---------- */
+.post-meta{font-family:var(--f-head);font-weight:600;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;margin-top:1.6rem;color:rgba(255,255,255,.85)}
+.post-body{font-size:1.2rem;line-height:1.7;color:var(--green)}
+.post-body h2{font-size:clamp(1.8rem,1.3rem + 1.8vw,2.6rem);font-style:normal;font-weight:500;line-height:1.1;max-width:none;margin:3rem 0 1rem;color:var(--green)}
+.post-body p+p{margin-top:1.1rem}
+.post-body ul{margin:1.2rem 0 0;padding-left:1.3rem}
+.post-body li{margin-top:.55rem}
+.post-body a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.post-back{margin-top:3.5rem;font-family:var(--f-ui);font-size:.95rem}
+.j-list{display:grid;gap:0}
+.j-card{display:block;text-decoration:none;color:var(--green);padding:2.4rem 0;border-top:1px solid rgba(57,85,66,.2)}
+.j-card:last-child{border-bottom:1px solid rgba(57,85,66,.2)}
+.j-card h2{font-size:clamp(1.9rem,1.3rem + 2.2vw,3rem);max-width:none;font-style:normal;line-height:1.08;margin:.2rem 0 .8rem;color:var(--green)}
+.j-card p{color:rgba(57,85,66,.85);max-width:40rem}
+.j-card .j-more{display:inline-block;margin-top:1.1rem;font-family:var(--f-head);font-weight:700;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.j-card:hover h2{color:var(--gold)}
