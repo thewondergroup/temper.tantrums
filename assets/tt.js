@@ -141,6 +141,8 @@
   });
 
   // Festive hours notices disappear once normal hours resume (2 Jan 2027)
+  // New Year's Eve promotion disappears once the night is over (1am on 1 Jan 2027)
+  if (new Date() >= new Date(2027, 0, 1, 1)) document.querySelectorAll('[data-nye]').forEach(function(el){ el.remove(); });
   if (new Date() >= new Date(2027, 0, 2)) document.querySelectorAll('[data-festive]').forEach(function(el){ el.remove(); });
 
   var y = document.getElementById('year'); if (y) y.textContent = new Date().getFullYear();
